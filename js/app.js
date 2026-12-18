@@ -251,6 +251,13 @@ function getTipeBadgeClass(tipe) {
     return 'text-bg-secondary';
 }
 
+function getGoogleMapsUrl(lat, lng) {
+    const numLat = Number(lat);
+    const numLng = Number(lng);
+    if (!Number.isFinite(numLat) || !Number.isFinite(numLng)) return '#';
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${numLat},${numLng}`)}`;
+}
+
 function showToast(message, variant = 'success') {
     if (!crudToastEl || !crudToast) return;
     crudToastEl.className = `toast align-items-center text-bg-${variant} border-0`;
@@ -391,6 +398,7 @@ function updateFaskesInfoBox(feature) {
     const p = feature.properties || {};
     const [lng, lat] = feature.geometry.coordinates;
     const uid = escapeHtml(feature._uid);
+    const gmapsUrl = escapeHtml(getGoogleMapsUrl(lat, lng));
 
     updateInfoBox(
         p.nama_faskes,
@@ -403,8 +411,15 @@ function updateFaskesInfoBox(feature) {
             ['Koordinat', `${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}`]
         ],
         `
-            <button type="button" class="btn btn-outline-primary btn-sm flex-fill" onclick="openEditFaskesModal('${uid}')">Edit</button>
-            <button type="button" class="btn btn-outline-danger btn-sm flex-fill" onclick="openDeleteFaskesModal('${uid}')">Hapus</button>
+            <div class="w-100 d-grid gap-2">
+                <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">
+                    Buka di Google Maps
+                </a>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm flex-fill" onclick="openEditFaskesModal('${uid}')">Edit</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm flex-fill" onclick="openDeleteFaskesModal('${uid}')">Hapus</button>
+                </div>
+            </div>
         `
     );
 }
@@ -595,6 +610,8 @@ function renderFaskesLayer() {
         onEachFeature: function (feature, layer) {
             const p = feature.properties;
             const uid = feature._uid;
+            const [lng, lat] = feature.geometry?.coordinates || [0, 0];
+            const gmapsUrl = escapeHtml(getGoogleMapsUrl(lat, lng));
             faskesMarkerById.set(uid, layer);
 
             layer.bindPopup(`
@@ -604,9 +621,14 @@ function renderFaskesLayer() {
                     <div class="small text-muted">${escapeHtml(p.alamat)}</div>
                     <hr class="my-1">
                     <div class="small mb-2">Kel. ${escapeHtml(p.kelurahan)}, Kec. ${escapeHtml(p.kecamatan)}</div>
-                    <div class="d-flex gap-1">
-                        <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 flex-fill btn-popup-edit" data-uid="${escapeHtml(uid)}">Edit</button>
-                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 flex-fill btn-popup-delete" data-uid="${escapeHtml(uid)}">Hapus</button>
+                    <div class="d-grid gap-1">
+                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm py-1 px-2 text-white">
+                            Buka di Google Maps
+                        </a>
+                        <div class="d-flex gap-1">
+                            <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 flex-fill btn-popup-edit" data-uid="${escapeHtml(uid)}">Edit</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 flex-fill btn-popup-delete" data-uid="${escapeHtml(uid)}">Hapus</button>
+                        </div>
                     </div>
                 </div>
             `);
@@ -682,6 +704,7 @@ function renderFaskesTable() {
             const p = feature.properties || {};
             const [lng, lat] = feature.geometry?.coordinates || [0, 0];
             const uid = escapeHtml(feature._uid);
+            const gmapsUrl = escapeHtml(getGoogleMapsUrl(lat, lng));
             return `
                 <tr>
                     <td class="text-muted">${index + 1}</td>
@@ -694,6 +717,9 @@ function renderFaskesTable() {
                     <td class="small text-muted">${escapeHtml(p.alamat)}</td>
                     <td class="faskes-coord-cell">${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)}</td>
                     <td class="text-end text-nowrap">
+                        <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm py-0 px-2" title="Buka rute ke lokasi di Google Maps">
+                            Google Maps
+                        </a>
                         <button type="button" class="btn btn-outline-success btn-sm py-0 px-2" data-action="zoom" data-uid="${uid}" title="Fokus ke titik di peta">
                             Lokasi
                         </button>
