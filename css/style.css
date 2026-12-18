@@ -43,3 +43,32 @@ body {
     border: 2px solid #ffffff;
     box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
 }
+
+/* Mode pilih koordinat langsung pada peta */
+#map.map-picking,
+#map.map-picking .leaflet-interactive {
+    cursor: crosshair !important;
+}
+
+.map-picker-banner {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(13, 110, 253, 0.95);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Tabel manajemen data faskes */
+.faskes-coord-cell {
+    font-family: var(--bs-font-monospace);
+    font-size: 12px;
+}
