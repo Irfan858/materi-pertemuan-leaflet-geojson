@@ -13,7 +13,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3712, -0.3007]
+        "coordinates": [
+          100.3712,
+          -0.3007
+        ]
       }
     },
     {
@@ -27,7 +30,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3665, -0.3041]
+        "coordinates": [
+          100.3665,
+          -0.3041
+        ]
       }
     },
     {
@@ -41,7 +47,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3620, -0.3062]
+        "coordinates": [
+          100.3620,
+          -0.3062
+        ]
       }
     },
     {
@@ -55,7 +64,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3755, -0.2982]
+        "coordinates": [
+          100.3755,
+          -0.2982
+        ]
       }
     },
     {
@@ -69,7 +81,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3710, -0.2905]
+        "coordinates": [
+          100.3710,
+          -0.2905
+        ]
       }
     },
     {
@@ -83,7 +98,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3650, -0.2940]
+        "coordinates": [
+          100.3650,
+          -0.2940
+        ]
       }
     },
     {
@@ -97,7 +115,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3736, -0.3119]
+        "coordinates": [
+          100.3736,
+          -0.3119
+        ]
       }
     },
     {
@@ -111,7 +132,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3718, -0.3088]
+        "coordinates": [
+          100.3718,
+          -0.3088
+        ]
       }
     },
     {
@@ -125,7 +149,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3810, -0.3185]
+        "coordinates": [
+          100.3810,
+          -0.3185
+        ]
       }
     },
     {
@@ -139,7 +166,10 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [100.3782, -0.3150]
+        "coordinates": [
+          100.3782,
+          -0.3150
+        ]
       }
     }
   ]

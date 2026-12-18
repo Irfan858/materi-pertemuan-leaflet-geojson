@@ -1,174 +1,190 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pengenalan Leaflet.js &amp; GeoJSON — Kota Bukittinggi</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pengenalan Leaflet.js &amp; GeoJSON — Kota Bukittinggi</title>
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+        <!-- Bootstrap 5 CSS (CDN) -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
 
-    <!-- Leaflet.js v1.9.4 CSS (CDN) -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+        <!-- Leaflet.js v1.9.4 CSS (CDN) -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        />
 
-    <!-- CSS Kustom -->
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- NAVBAR BOOTSTRAP -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
-      <div class="container-fluid px-4">
-        <span class="navbar-brand fw-bold">
-          WebGIS Kota Bukittinggi — Pengenalan Leaflet.js &amp; GeoJSON
-        </span>
-        <div class="d-flex gap-2">
-          <a
-            href="latihan-1-dasar-leaflet.html"
-            class="btn btn-outline-light btn-sm"
-          >
-            &larr; Latihan 1 (Dasar Leaflet)
-          </a>
+        <!-- CSS Kustom -->
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <!-- NAVBAR BOOTSTRAP -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container-fluid px-4">
+                <span class="navbar-brand fw-bold">
+                    WebGIS Kota Bukittinggi — Pengenalan Leaflet.js &amp;
+                    GeoJSON
+                </span>
+                <div class="d-flex gap-2">
+                    <a
+                        href="latihan-1-dasar-leaflet.html"
+                        class="btn btn-outline-light btn-sm"
+                    >
+                        &larr; Latihan 1 (Dasar Leaflet)
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- KONTEN UTAMA -->
+        <div class="container-fluid px-4 py-4">
+            <div class="row g-4">
+                <!-- PANEL KIRI: KONTROL LAYER GEOJSON & INFO FITUR -->
+                <div class="col-lg-3">
+                    <!-- Kartu Kontrol Layer -->
+                    <div class="card shadow-sm border-0 mb-3">
+                        <div class="card-header bg-white fw-bold">
+                            Kontrol Layer GeoJSON
+                        </div>
+                        <div class="card-body">
+                            <!-- Filter Batas Wilayah (Polygon GeoJSON) -->
+                            <div class="mb-3">
+                                <label
+                                    for="boundaryFilter"
+                                    class="form-label small fw-semibold text-secondary mb-1"
+                                >
+                                    Batas Wilayah (Polygon GeoJSON)
+                                </label>
+                                <select
+                                    id="boundaryFilter"
+                                    class="form-select form-select-sm"
+                                >
+                                    <option value="kecamatan" selected>
+                                        Batas Kecamatan (3)
+                                    </option>
+                                    <option value="kelurahan">
+                                        Batas Kelurahan (24)
+                                    </option>
+                                    <option value="keduanya">
+                                        Kecamatan + Kelurahan
+                                    </option>
+                                    <option value="none">
+                                        Sembunyikan Batas Wilayah
+                                    </option>
+                                </select>
+                            </div>
+
+                            <hr class="my-3" />
+
+                            <!-- Toggle & Filter Faskes (Point GeoJSON) -->
+                            <div class="form-check form-switch mb-2">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="toggleFaskes"
+                                    checked
+                                />
+                                <label
+                                    class="form-check-label small fw-semibold"
+                                    for="toggleFaskes"
+                                >
+                                    Tampilkan Titik Faskes (Point GeoJSON)
+                                </label>
+                            </div>
+
+                            <div class="mb-3">
+                                <label
+                                    for="faskesTypeFilter"
+                                    class="form-label small text-secondary mb-1"
+                                >
+                                    Filter Tipe Faskes
+                                </label>
+                                <select
+                                    id="faskesTypeFilter"
+                                    class="form-select form-select-sm"
+                                >
+                                    <option value="all" selected>
+                                        Semua Tipe (RS, Puskesmas, Klinik)
+                                    </option>
+                                    <option value="RS">Rumah Sakit (RS)</option>
+                                    <option value="Puskesmas">Puskesmas</option>
+                                    <option value="Klinik">Klinik</option>
+                                </select>
+                            </div>
+
+                            <button
+                                id="btnResetView"
+                                type="button"
+                                class="btn btn-outline-success btn-sm w-100"
+                            >
+                                Reset Fokus ke Jam Gadang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Detail Fitur GeoJSON yang Diklik -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold">
+                            Informasi Fitur GeoJSON
+                        </div>
+                        <div class="card-body small" id="featureInfoBox">
+                            <p class="text-muted mb-0">
+                                Klik salah satu poligon
+                                <strong>Kecamatan / Kelurahan</strong> atau
+                                titik <strong>Fasilitas Kesehatan</strong> di
+                                peta untuk melihat atribut properti GeoJSON-nya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL KANAN: PETA INTERAKTIF LEAFLET -->
+                <div class="col-lg-9">
+                    <div class="card shadow-sm border-0">
+                        <div
+                            class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+                        >
+                            <span class="fw-bold"
+                                >Peta Wilayah &amp; Faskes Kota
+                                Bukittinggi</span
+                            >
+                            <span
+                                class="badge text-bg-light border text-secondary"
+                            >
+                                HTML + Bootstrap 5 + Leaflet.js + GeoJSON Statis
+                            </span>
+                        </div>
+                        <div class="card-body p-2">
+                            <div id="map"></div>
+                        </div>
+                        <div
+                            class="card-footer bg-white small text-muted d-flex flex-wrap justify-content-between gap-2"
+                        >
+                            <span
+                                >Sumber data:
+                                <code>data/bukittinggi_kecamatan.geojson</code>,
+                                <code>data/bukittinggi_kelurahan.geojson</code>,
+                                <code
+                                    >data/faskes_bukittinggi.geojson</code
+                                ></span
+                            >
+                            <span>Pusat: Jam Gadang (-0.3055, 100.3692)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </nav>
 
-    <!-- KONTEN UTAMA -->
-    <div class="container-fluid px-4 py-4">
-      <div class="row g-4">
-        <!-- PANEL KIRI: KONTROL LAYER GEOJSON & INFO FITUR -->
-        <div class="col-lg-3">
-          <!-- Kartu Kontrol Layer -->
-          <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header bg-white fw-bold">
-              Kontrol Layer GeoJSON
-            </div>
-            <div class="card-body">
-              <!-- Filter Batas Wilayah (Polygon GeoJSON) -->
-              <div class="mb-3">
-                <label
-                  for="boundaryFilter"
-                  class="form-label small fw-semibold text-secondary mb-1"
-                >
-                  Batas Wilayah (Polygon GeoJSON)
-                </label>
-                <select id="boundaryFilter" class="form-select form-select-sm">
-                  <option value="kecamatan" selected>
-                    Batas Kecamatan (3)
-                  </option>
-                  <option value="kelurahan">Batas Kelurahan (24)</option>
-                  <option value="keduanya">Kecamatan + Kelurahan</option>
-                  <option value="none">Sembunyikan Batas Wilayah</option>
-                </select>
-              </div>
+        <!-- Bootstrap 5 JS Bundle (CDN) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-              <hr class="my-3" />
+        <!-- Leaflet.js v1.9.4 JS (CDN) -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-              <!-- Toggle & Filter Faskes (Point GeoJSON) -->
-              <div class="form-check form-switch mb-2">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="toggleFaskes"
-                  checked
-                />
-                <label
-                  class="form-check-label small fw-semibold"
-                  for="toggleFaskes"
-                >
-                  Tampilkan Titik Faskes (Point GeoJSON)
-                </label>
-              </div>
-
-              <div class="mb-3">
-                <label
-                  for="faskesTypeFilter"
-                  class="form-label small text-secondary mb-1"
-                >
-                  Filter Tipe Faskes
-                </label>
-                <select
-                  id="faskesTypeFilter"
-                  class="form-select form-select-sm"
-                >
-                  <option value="all" selected>
-                    Semua Tipe (RS, Puskesmas, Klinik)
-                  </option>
-                  <option value="RS">Rumah Sakit (RS)</option>
-                  <option value="Puskesmas">Puskesmas</option>
-                  <option value="Klinik">Klinik</option>
-                </select>
-              </div>
-
-              <button
-                id="btnResetView"
-                type="button"
-                class="btn btn-outline-success btn-sm w-100"
-              >
-                Reset Fokus ke Jam Gadang
-              </button>
-            </div>
-          </div>
-
-          <!-- Kartu Detail Fitur GeoJSON yang Diklik -->
-          <div class="card shadow-sm border-0">
-            <div class="card-header bg-white fw-bold">
-              Informasi Fitur GeoJSON
-            </div>
-            <div class="card-body small" id="featureInfoBox">
-              <p class="text-muted mb-0">
-                Klik salah satu poligon
-                <strong>Kecamatan / Kelurahan</strong> atau titik
-                <strong>Fasilitas Kesehatan</strong> di peta untuk melihat
-                atribut properti GeoJSON-nya.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL KANAN: PETA INTERAKTIF LEAFLET -->
-        <div class="col-lg-9">
-          <div class="card shadow-sm border-0">
-            <div
-              class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
-            >
-              <span class="fw-bold"
-                >Peta Wilayah &amp; Faskes Kota Bukittinggi</span
-              >
-              <span class="badge text-bg-light border text-secondary">
-                HTML + Bootstrap 5 + Leaflet.js + GeoJSON Statis
-              </span>
-            </div>
-            <div class="card-body p-2">
-              <div id="map"></div>
-            </div>
-            <div
-              class="card-footer bg-white small text-muted d-flex flex-wrap justify-content-between gap-2"
-            >
-              <span
-                >Sumber data: <code>data/bukittinggi_kecamatan.geojson</code>,
-                <code>data/bukittinggi_kelurahan.geojson</code>,
-                <code>data/faskes_bukittinggi.geojson</code></span
-              >
-              <span>Pusat: Jam Gadang (-0.3055, 100.3692)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bootstrap 5 JS Bundle (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Leaflet.js v1.9.4 JS (CDN) -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- Script Utama WebGIS -->
-    <script src="js/app.js"></script>
-  </body>
+        <!-- Script Utama WebGIS -->
+        <script src="js/app.js"></script>
+    </body>
 </html>
