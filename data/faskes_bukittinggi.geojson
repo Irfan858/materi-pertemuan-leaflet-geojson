@@ -1,0 +1,146 @@
+{
+  "type": "FeatureCollection",
+  "_catatan_pengajar": "Contoh data GeoJSON bertipe Point (Fasilitas Kesehatan Kota Bukittinggi). Perhatikan bahwa standar GeoJSON selalu menggunakan urutan koordinat [longitude, latitude].",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "RSUD Dr. Achmad Mochtar",
+        "tipe": "RS",
+        "kelurahan": "Bukit Apit Puhun",
+        "kecamatan": "Guguk Panjang",
+        "alamat": "Jl. Dr. Abdul Rivai No. 1, Bukit Apit Puhun"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3712, -0.3007]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Puskesmas Guguk Panjang",
+        "tipe": "Puskesmas",
+        "kelurahan": "Tarok Dipo",
+        "kecamatan": "Guguk Panjang",
+        "alamat": "Jl. Jenderal Sudirman, Tarok Dipo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3665, -0.3041]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Puskesmas Perkotaan Rasimah Ahmad",
+        "tipe": "Puskesmas",
+        "kelurahan": "Kayu Kubu",
+        "kecamatan": "Guguk Panjang",
+        "alamat": "Jl. Kesehatan No. 4, Kayu Kubu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3620, -0.3062]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "RS Madina Bukittinggi",
+        "tipe": "RS",
+        "kelurahan": "Campago Ipuh",
+        "kecamatan": "Mandiangin Koto Selayan",
+        "alamat": "Jl. Guru Hamzah No. 17, Campago Ipuh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3755, -0.2982]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Puskesmas Gulai Bancah",
+        "tipe": "Puskesmas",
+        "kelurahan": "Kubu Gulai Bancah",
+        "kecamatan": "Mandiangin Koto Selayan",
+        "alamat": "Jl. Kusuma Bhakti, Kubu Gulai Bancah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3710, -0.2905]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Puskesmas Plus Mandiangin",
+        "tipe": "Puskesmas",
+        "kelurahan": "Puhun Pintu Kabun",
+        "kecamatan": "Mandiangin Koto Selayan",
+        "alamat": "Jl. Mr. Assaat, Puhun Pintu Kabun"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3650, -0.2940]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "RS Otak DR. Drs. M. Hatta (RSOMH)",
+        "tipe": "RS",
+        "kelurahan": "Sapiran",
+        "kecamatan": "Aur Birugo Tigo Baleh",
+        "alamat": "Jl. Jenderal Sudirman, Sapiran"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3736, -0.3119]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "RSI Ibnu Sina Bukittinggi",
+        "tipe": "RS",
+        "kelurahan": "Belakang Balok",
+        "kecamatan": "Aur Birugo Tigo Baleh",
+        "alamat": "Jl. Batang Agam, Belakang Balok"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3718, -0.3088]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Puskesmas Tigo Baleh",
+        "tipe": "Puskesmas",
+        "kelurahan": "Aur Kuning",
+        "kecamatan": "Aur Birugo Tigo Baleh",
+        "alamat": "Jl. Raya Tigo Baleh, Aur Kuning"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3810, -0.3185]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama_faskes": "Klinik Pratama Sehat Aur Kuning",
+        "tipe": "Klinik",
+        "kelurahan": "Aur Kuning",
+        "kecamatan": "Aur Birugo Tigo Baleh",
+        "alamat": "Jl. Bypass Aur Kuning No. 28"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [100.3782, -0.3150]
+      }
+    }
+  ]
+}

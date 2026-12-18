@@ -1,0 +1,45 @@
+/* Styling kustom pendamping Bootstrap 5 untuk halaman WebGIS Leaflet */
+
+body {
+    background-color: #f4f6f9;
+}
+
+#map {
+    height: 75vh;
+    min-height: 500px;
+    width: 100%;
+    border-radius: 0.5rem;
+    z-index: 1;
+}
+
+/* Legenda di sudut kanan bawah peta */
+.map-legend {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    font-size: 12px;
+    line-height: 1.6;
+    color: #212529;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
