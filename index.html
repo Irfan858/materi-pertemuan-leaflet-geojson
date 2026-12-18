@@ -1,560 +1,666 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pengenalan Leaflet.js &amp; GeoJSON — Kota Bukittinggi</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pengenalan Leaflet.js &amp; GeoJSON — Kota Bukittinggi</title>
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+        <!-- Bootstrap 5 CSS (CDN) -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
 
-    <!-- Leaflet.js v1.9.4 CSS (CDN) -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+        <!-- Leaflet.js v1.9.4 CSS (CDN) -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        />
 
-    <!-- CSS Kustom -->
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- NAVBAR BOOTSTRAP -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
-      <div class="container-fluid px-4">
-        <span class="navbar-brand fw-bold">
-          WebGIS Kota Bukittinggi — Pengenalan Leaflet.js &amp; GeoJSON
-        </span>
-        <div class="d-flex gap-2">
-          <a
-            href="latihan-1-dasar-leaflet.html"
-            class="btn btn-outline-light btn-sm"
-          >
-            &larr; Latihan 1 (Dasar Leaflet)
-          </a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- KONTEN UTAMA -->
-    <div class="container-fluid px-4 py-4">
-      <div class="row g-4">
-        <!-- PANEL KIRI: KONTROL LAYER GEOJSON & INFO FITUR -->
-        <div class="col-lg-3">
-          <!-- Kartu Kontrol Layer -->
-          <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header bg-white fw-bold">
-              Kontrol Layer GeoJSON
-            </div>
-            <div class="card-body">
-              <!-- Filter Batas Wilayah (Polygon GeoJSON) -->
-              <div class="mb-3">
-                <label
-                  for="boundaryFilter"
-                  class="form-label small fw-semibold text-secondary mb-1"
-                >
-                  Batas Wilayah (Polygon GeoJSON)
-                </label>
-                <select id="boundaryFilter" class="form-select form-select-sm">
-                  <option value="kecamatan" selected>
-                    Batas Kecamatan (3)
-                  </option>
-                  <option value="kelurahan">Batas Kelurahan (24)</option>
-                  <option value="keduanya">Kecamatan + Kelurahan</option>
-                  <option value="none">Sembunyikan Batas Wilayah</option>
-                </select>
-              </div>
-
-              <hr class="my-3" />
-
-              <!-- Toggle & Filter Faskes (Point GeoJSON) -->
-              <div class="form-check form-switch mb-2">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="toggleFaskes"
-                  checked
-                />
-                <label
-                  class="form-check-label small fw-semibold"
-                  for="toggleFaskes"
-                >
-                  Tampilkan Titik Faskes (Point GeoJSON)
-                </label>
-              </div>
-
-              <div class="mb-3">
-                <label
-                  for="faskesTypeFilter"
-                  class="form-label small text-secondary mb-1"
-                >
-                  Filter Tipe Faskes
-                </label>
-                <select
-                  id="faskesTypeFilter"
-                  class="form-select form-select-sm"
-                >
-                  <option value="all" selected>
-                    Semua Tipe (RS, Puskesmas, Klinik)
-                  </option>
-                  <option value="RS">Rumah Sakit (RS)</option>
-                  <option value="Puskesmas">Puskesmas</option>
-                  <option value="Klinik">Klinik</option>
-                </select>
-              </div>
-
-              <button
-                id="btnResetView"
-                type="button"
-                class="btn btn-outline-success btn-sm w-100 mb-2"
-              >
-                Reset Fokus ke Jam Gadang
-              </button>
-
-              <hr class="my-3" />
-
-              <!-- Aksi Manajemen Data Spasial Faskes -->
-              <div class="d-grid gap-2">
-                <button
-                  id="btnAddFaskesQuick"
-                  type="button"
-                  class="btn btn-success btn-sm"
-                >
-                  + Tambah Faskes (Form)
-                </button>
-                <button
-                  id="btnPickMapMode"
-                  type="button"
-                  class="btn btn-outline-primary btn-sm"
-                >
-                  Tambah via Klik Peta
-                </button>
-                <div class="row g-2">
-                  <div class="col-6">
-                    <button
-                      id="btnExportGeoJson"
-                      type="button"
-                      class="btn btn-outline-dark btn-sm w-100"
-                      title="Unduh data faskes_bukittinggi.geojson hasil modifikasi"
+        <!-- CSS Kustom -->
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <!-- NAVBAR BOOTSTRAP -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container-fluid px-4">
+                <span class="navbar-brand fw-bold">
+                    WebGIS Kota Bukittinggi — Pengenalan Leaflet.js &amp;
+                    GeoJSON
+                </span>
+                <div class="d-flex gap-2">
+                    <a
+                        href="latihan-1-dasar-leaflet.html"
+                        class="btn btn-outline-light btn-sm"
                     >
-                      Export GeoJSON
-                    </button>
-                  </div>
-                  <div class="col-6">
-                    <button
-                      id="btnResetFaskesData"
-                      type="button"
-                      class="btn btn-outline-danger btn-sm w-100"
-                      title="Kembalikan data faskes ke file GeoJSON awal"
-                    >
-                      Reset Data
-                    </button>
-                  </div>
+                        &larr; Latihan 1 (Dasar Leaflet)
+                    </a>
                 </div>
-              </div>
             </div>
-          </div>
+        </nav>
 
-          <!-- Kartu Detail Fitur GeoJSON yang Diklik -->
-          <div class="card shadow-sm border-0">
-            <div class="card-header bg-white fw-bold">
-              Informasi Fitur GeoJSON
+        <!-- KONTEN UTAMA -->
+        <div class="container-fluid px-4 py-4">
+            <div class="row g-4">
+                <!-- PANEL KIRI: KONTROL LAYER GEOJSON & INFO FITUR -->
+                <div class="col-lg-3">
+                    <!-- Kartu Kontrol Layer -->
+                    <div class="card shadow-sm border-0 mb-3">
+                        <div class="card-header bg-white fw-bold">
+                            Kontrol Layer GeoJSON
+                        </div>
+                        <div class="card-body">
+                            <!-- Filter Batas Wilayah (Polygon GeoJSON) -->
+                            <div class="mb-3">
+                                <label
+                                    for="boundaryFilter"
+                                    class="form-label small fw-semibold text-secondary mb-1"
+                                >
+                                    Batas Wilayah (Polygon GeoJSON)
+                                </label>
+                                <select
+                                    id="boundaryFilter"
+                                    class="form-select form-select-sm"
+                                >
+                                    <option value="kecamatan" selected>
+                                        Batas Kecamatan (3)
+                                    </option>
+                                    <option value="kelurahan">
+                                        Batas Kelurahan (24)
+                                    </option>
+                                    <option value="keduanya">
+                                        Kecamatan + Kelurahan
+                                    </option>
+                                    <option value="none">
+                                        Sembunyikan Batas Wilayah
+                                    </option>
+                                </select>
+                            </div>
+
+                            <hr class="my-3" />
+
+                            <!-- Toggle & Filter Faskes (Point GeoJSON) -->
+                            <div class="form-check form-switch mb-2">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="toggleFaskes"
+                                    checked
+                                />
+                                <label
+                                    class="form-check-label small fw-semibold"
+                                    for="toggleFaskes"
+                                >
+                                    Tampilkan Titik Faskes (Point GeoJSON)
+                                </label>
+                            </div>
+
+                            <div class="mb-3">
+                                <label
+                                    for="faskesTypeFilter"
+                                    class="form-label small text-secondary mb-1"
+                                >
+                                    Filter Tipe Faskes
+                                </label>
+                                <select
+                                    id="faskesTypeFilter"
+                                    class="form-select form-select-sm"
+                                >
+                                    <option value="all" selected>
+                                        Semua Tipe (RS, Puskesmas, Klinik)
+                                    </option>
+                                    <option value="RS">Rumah Sakit (RS)</option>
+                                    <option value="Puskesmas">Puskesmas</option>
+                                    <option value="Klinik">Klinik</option>
+                                </select>
+                            </div>
+
+                            <button
+                                id="btnResetView"
+                                type="button"
+                                class="btn btn-outline-success btn-sm w-100 mb-2"
+                            >
+                                Reset Fokus ke Jam Gadang
+                            </button>
+
+                            <hr class="my-3" />
+
+                            <!-- Aksi Manajemen Data Spasial Faskes -->
+                            <div class="d-grid gap-2">
+                                <button
+                                    id="btnAddFaskesQuick"
+                                    type="button"
+                                    class="btn btn-success btn-sm"
+                                >
+                                    + Tambah Faskes (Form)
+                                </button>
+                                <button
+                                    id="btnPickMapMode"
+                                    type="button"
+                                    class="btn btn-outline-primary btn-sm"
+                                >
+                                    Tambah via Klik Peta
+                                </button>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <button
+                                            id="btnExportGeoJson"
+                                            type="button"
+                                            class="btn btn-outline-dark btn-sm w-100"
+                                            title="Unduh data faskes_bukittinggi.geojson hasil modifikasi"
+                                        >
+                                            Export GeoJSON
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button
+                                            id="btnResetFaskesData"
+                                            type="button"
+                                            class="btn btn-outline-danger btn-sm w-100"
+                                            title="Kembalikan data faskes ke file GeoJSON awal"
+                                        >
+                                            Reset Data
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Detail Fitur GeoJSON yang Diklik -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white fw-bold">
+                            Informasi Fitur GeoJSON
+                        </div>
+                        <div class="card-body small" id="featureInfoBox">
+                            <p class="text-muted mb-0">
+                                Klik salah satu poligon
+                                <strong>Kecamatan / Kelurahan</strong> atau
+                                titik <strong>Fasilitas Kesehatan</strong> di
+                                peta untuk melihat atribut properti GeoJSON-nya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL KANAN: PETA INTERAKTIF LEAFLET -->
+                <div class="col-lg-9">
+                    <div class="card shadow-sm border-0">
+                        <div
+                            class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+                        >
+                            <span class="fw-bold"
+                                >Peta Wilayah &amp; Faskes Kota
+                                Bukittinggi</span
+                            >
+                            <span
+                                class="badge text-bg-light border text-secondary"
+                            >
+                                HTML + Bootstrap 5 + Leaflet.js + GeoJSON Statis
+                            </span>
+                        </div>
+                        <div class="card-body p-2 position-relative">
+                            <!-- Banner instruksi saat mode pilih koordinat di peta aktif -->
+                            <div
+                                id="mapPickerBanner"
+                                class="map-picker-banner d-none"
+                                role="alert"
+                            >
+                                <span>
+                                    <strong>Mode Pilih Titik:</strong> Klik
+                                    lokasi pada peta untuk menentukan koordinat
+                                    Faskes.
+                                </span>
+                                <button
+                                    id="btnCancelMapPicker"
+                                    type="button"
+                                    class="btn btn-sm btn-light ms-2 py-0 px-2"
+                                >
+                                    Batal
+                                </button>
+                            </div>
+                            <div id="map"></div>
+                        </div>
+                        <div
+                            class="card-footer bg-white small text-muted d-flex flex-wrap justify-content-between gap-2"
+                        >
+                            <span
+                                >Sumber data:
+                                <code>data/bukittinggi_kecamatan.geojson</code>,
+                                <code>data/bukittinggi_kelurahan.geojson</code>,
+                                <code
+                                    >data/faskes_bukittinggi.geojson</code
+                                ></span
+                            >
+                            <span>Pusat: Jam Gadang (-0.3055, 100.3692)</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="card-body small" id="featureInfoBox">
-              <p class="text-muted mb-0">
-                Klik salah satu poligon
-                <strong>Kecamatan / Kelurahan</strong> atau titik
-                <strong>Fasilitas Kesehatan</strong> di peta untuk melihat
-                atribut properti GeoJSON-nya.
-              </p>
+
+            <!-- BARIS BAWAH: TABEL MANAJEMEN DATA SPASIAL FASKES (CRUD) -->
+            <div class="row g-4 mt-1">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div
+                            class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+                        >
+                            <div>
+                                <span class="fw-bold"
+                                    >Manajemen Data Spasial Titik Faskes
+                                    (CRUD)</span
+                                >
+                                <span
+                                    id="faskesStorageBadge"
+                                    class="badge text-bg-light border text-secondary ms-2"
+                                >
+                                    Memuat data...
+                                </span>
+                            </div>
+                            <div
+                                class="d-flex flex-wrap align-items-center gap-2"
+                            >
+                                <span class="badge text-bg-dark" id="countTotal"
+                                    >Total: 0</span
+                                >
+                                <span class="badge text-bg-danger" id="countRS"
+                                    >RS: 0</span
+                                >
+                                <span
+                                    class="badge text-bg-success"
+                                    id="countPuskesmas"
+                                    >Puskesmas: 0</span
+                                >
+                                <span
+                                    class="badge text-bg-primary"
+                                    id="countKlinik"
+                                    >Klinik: 0</span
+                                >
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Toolbar Pencarian & Filter Tabel -->
+                            <div class="row g-2 mb-3 align-items-center">
+                                <div class="col-md-5">
+                                    <input
+                                        type="text"
+                                        id="faskesSearchInput"
+                                        class="form-control form-control-sm"
+                                        placeholder="Cari nama faskes, kelurahan, kecamatan, atau alamat..."
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <select
+                                        id="faskesTableTypeFilter"
+                                        class="form-select form-select-sm"
+                                    >
+                                        <option value="all" selected>
+                                            Semua Tipe Faskes
+                                        </option>
+                                        <option value="RS">
+                                            Rumah Sakit (RS)
+                                        </option>
+                                        <option value="Puskesmas">
+                                            Puskesmas
+                                        </option>
+                                        <option value="Klinik">Klinik</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <button
+                                        id="btnAddFaskesTable"
+                                        type="button"
+                                        class="btn btn-success btn-sm"
+                                    >
+                                        + Tambah Titik Faskes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tabel Daftar Faskes -->
+                            <div class="table-responsive">
+                                <table
+                                    class="table table-hover table-sm align-middle mb-0"
+                                >
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 45px">No</th>
+                                            <th>Nama Faskes</th>
+                                            <th style="width: 110px">Tipe</th>
+                                            <th>Kelurahan</th>
+                                            <th>Kecamatan</th>
+                                            <th>Alamat</th>
+                                            <th style="width: 170px">
+                                                Koordinat (Lat, Lng)
+                                            </th>
+                                            <th
+                                                class="text-end"
+                                                style="width: 190px"
+                                            >
+                                                Aksi
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="faskesTableBody">
+                                        <tr>
+                                            <td
+                                                colspan="8"
+                                                class="text-center text-muted py-3"
+                                            >
+                                                Memuat data fasilitas
+                                                kesehatan...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
 
-        <!-- PANEL KANAN: PETA INTERAKTIF LEAFLET -->
-        <div class="col-lg-9">
-          <div class="card shadow-sm border-0">
-            <div
-              class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
-            >
-              <span class="fw-bold"
-                >Peta Wilayah &amp; Faskes Kota Bukittinggi</span
-              >
-              <span class="badge text-bg-light border text-secondary">
-                HTML + Bootstrap 5 + Leaflet.js + GeoJSON Statis
-              </span>
+        <!-- MODAL TAMBAH / EDIT FASKES -->
+        <div
+            class="modal fade"
+            id="faskesModal"
+            tabindex="-1"
+            aria-labelledby="faskesModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="faskesForm">
+                        <div class="modal-header">
+                            <h5
+                                class="modal-title fw-bold"
+                                id="faskesModalLabel"
+                            >
+                                Tambah Titik Faskes
+                            </h5>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Tutup"
+                            ></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="faskesEditId" />
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label
+                                        for="inputNamaFaskes"
+                                        class="form-label small fw-semibold"
+                                        >Nama Faskes
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm"
+                                        id="inputNamaFaskes"
+                                        placeholder="Contoh: Puskesmas Aur Birugo"
+                                        required
+                                    />
+                                </div>
+                                <div class="col-md-4">
+                                    <label
+                                        for="inputTipeFaskes"
+                                        class="form-label small fw-semibold"
+                                        >Tipe Faskes
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <select
+                                        class="form-select form-select-sm"
+                                        id="inputTipeFaskes"
+                                        required
+                                    >
+                                        <option value="">
+                                            -- Pilih Tipe --
+                                        </option>
+                                        <option value="RS">
+                                            Rumah Sakit (RS)
+                                        </option>
+                                        <option value="Puskesmas">
+                                            Puskesmas
+                                        </option>
+                                        <option value="Klinik">Klinik</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label
+                                        for="inputKecamatan"
+                                        class="form-label small fw-semibold"
+                                        >Kecamatan
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <select
+                                        class="form-select form-select-sm"
+                                        id="inputKecamatan"
+                                        required
+                                    >
+                                        <option value="">
+                                            -- Pilih Kecamatan --
+                                        </option>
+                                        <option value="Guguk Panjang">
+                                            Guguk Panjang
+                                        </option>
+                                        <option value="Mandiangin Koto Selayan">
+                                            Mandiangin Koto Selayan
+                                        </option>
+                                        <option value="Aur Birugo Tigo Baleh">
+                                            Aur Birugo Tigo Baleh
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label
+                                        for="inputKelurahan"
+                                        class="form-label small fw-semibold"
+                                        >Kelurahan
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm"
+                                        id="inputKelurahan"
+                                        list="kelurahanDatalist"
+                                        placeholder="Pilih atau ketik nama kelurahan"
+                                        required
+                                    />
+                                    <datalist id="kelurahanDatalist"></datalist>
+                                </div>
+
+                                <div class="col-12">
+                                    <label
+                                        for="inputAlamat"
+                                        class="form-label small fw-semibold"
+                                        >Alamat Lengkap
+                                        <span class="text-danger"
+                                            >*</span
+                                        ></label
+                                    >
+                                    <textarea
+                                        class="form-control form-control-sm"
+                                        id="inputAlamat"
+                                        rows="2"
+                                        placeholder="Contoh: Jl. Sudirman No. 12, Bukittinggi"
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <div
+                                        class="p-2 bg-light border rounded d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+                                    >
+                                        <span class="small text-secondary">
+                                            Koordinat Spasial (WGS 84) —
+                                            disimpan ke GeoJSON sebagai
+                                            <code>[longitude, latitude]</code>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            id="btnPickFromModal"
+                                            class="btn btn-outline-primary btn-sm"
+                                        >
+                                            Pilih Titik di Peta
+                                        </button>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <label
+                                                for="inputLat"
+                                                class="form-label small fw-semibold"
+                                                >Latitude (Lintang)
+                                                <span class="text-danger"
+                                                    >*</span
+                                                ></label
+                                            >
+                                            <input
+                                                type="number"
+                                                step="any"
+                                                min="-90"
+                                                max="90"
+                                                class="form-control form-control-sm"
+                                                id="inputLat"
+                                                placeholder="-0.3055"
+                                                required
+                                            />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label
+                                                for="inputLng"
+                                                class="form-label small fw-semibold"
+                                                >Longitude (Bujur)
+                                                <span class="text-danger"
+                                                    >*</span
+                                                ></label
+                                            >
+                                            <input
+                                                type="number"
+                                                step="any"
+                                                min="-180"
+                                                max="180"
+                                                class="form-control form-control-sm"
+                                                id="inputLng"
+                                                placeholder="100.3692"
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                data-bs-dismiss="modal"
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                class="btn btn-success btn-sm"
+                            >
+                                Simpan Data Faskes
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="card-body p-2 position-relative">
-              <!-- Banner instruksi saat mode pilih koordinat di peta aktif -->
-              <div
-                id="mapPickerBanner"
-                class="map-picker-banner d-none"
+        </div>
+
+        <!-- MODAL KONFIRMASI HAPUS FASKES -->
+        <div
+            class="modal fade"
+            id="deleteFaskesModal"
+            tabindex="-1"
+            aria-labelledby="deleteFaskesModalLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5
+                            class="modal-title fw-bold text-danger"
+                            id="deleteFaskesModalLabel"
+                        >
+                            Konfirmasi Hapus Faskes
+                        </h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Tutup"
+                        ></button>
+                    </div>
+                    <div class="modal-body small">
+                        Apakah Anda yakin ingin menghapus titik fasilitas
+                        kesehatan
+                        <strong id="deleteFaskesName">-</strong> dari data
+                        GeoJSON?
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+                        <button
+                            type="button"
+                            id="btnConfirmDeleteFaskes"
+                            class="btn btn-danger btn-sm"
+                        >
+                            Ya, Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFIKASI -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div
+                id="crudToast"
+                class="toast align-items-center text-bg-success border-0"
                 role="alert"
-              >
-                <span>
-                  <strong>Mode Pilih Titik:</strong> Klik lokasi pada peta untuk
-                  menentukan koordinat Faskes.
-                </span>
-                <button
-                  id="btnCancelMapPicker"
-                  type="button"
-                  class="btn btn-sm btn-light ms-2 py-0 px-2"
-                >
-                  Batal
-                </button>
-              </div>
-              <div id="map"></div>
-            </div>
-            <div
-              class="card-footer bg-white small text-muted d-flex flex-wrap justify-content-between gap-2"
+                aria-live="assertive"
+                aria-atomic="true"
             >
-              <span
-                >Sumber data: <code>data/bukittinggi_kecamatan.geojson</code>,
-                <code>data/bukittinggi_kelurahan.geojson</code>,
-                <code>data/faskes_bukittinggi.geojson</code></span
-              >
-              <span>Pusat: Jam Gadang (-0.3055, 100.3692)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BARIS BAWAH: TABEL MANAJEMEN DATA SPASIAL FASKES (CRUD) -->
-      <div class="row g-4 mt-1">
-        <div class="col-12">
-          <div class="card shadow-sm border-0">
-            <div
-              class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
-            >
-              <div>
-                <span class="fw-bold"
-                  >Manajemen Data Spasial Titik Faskes (CRUD)</span
-                >
-                <span
-                  id="faskesStorageBadge"
-                  class="badge text-bg-light border text-secondary ms-2"
-                >
-                  Memuat data...
-                </span>
-              </div>
-              <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="badge text-bg-dark" id="countTotal">Total: 0</span>
-                <span class="badge text-bg-danger" id="countRS">RS: 0</span>
-                <span class="badge text-bg-success" id="countPuskesmas"
-                  >Puskesmas: 0</span
-                >
-                <span class="badge text-bg-primary" id="countKlinik"
-                  >Klinik: 0</span
-                >
-              </div>
-            </div>
-
-            <div class="card-body">
-              <!-- Toolbar Pencarian & Filter Tabel -->
-              <div class="row g-2 mb-3 align-items-center">
-                <div class="col-md-5">
-                  <input
-                    type="text"
-                    id="faskesSearchInput"
-                    class="form-control form-control-sm"
-                    placeholder="Cari nama faskes, kelurahan, kecamatan, atau alamat..."
-                  />
-                </div>
-                <div class="col-md-3">
-                  <select
-                    id="faskesTableTypeFilter"
-                    class="form-select form-select-sm"
-                  >
-                    <option value="all" selected>Semua Tipe Faskes</option>
-                    <option value="RS">Rumah Sakit (RS)</option>
-                    <option value="Puskesmas">Puskesmas</option>
-                    <option value="Klinik">Klinik</option>
-                  </select>
-                </div>
-                <div class="col-md-4 text-md-end">
-                  <button
-                    id="btnAddFaskesTable"
-                    type="button"
-                    class="btn btn-success btn-sm"
-                  >
-                    + Tambah Titik Faskes
-                  </button>
-                </div>
-              </div>
-
-              <!-- Tabel Daftar Faskes -->
-              <div class="table-responsive">
-                <table class="table table-hover table-sm align-middle mb-0">
-                  <thead class="table-light">
-                    <tr>
-                      <th style="width: 45px">No</th>
-                      <th>Nama Faskes</th>
-                      <th style="width: 110px">Tipe</th>
-                      <th>Kelurahan</th>
-                      <th>Kecamatan</th>
-                      <th>Alamat</th>
-                      <th style="width: 170px">Koordinat (Lat, Lng)</th>
-                      <th class="text-end" style="width: 190px">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="faskesTableBody">
-                    <tr>
-                      <td colspan="8" class="text-center text-muted py-3">
-                        Memuat data fasilitas kesehatan...
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL TAMBAH / EDIT FASKES -->
-    <div
-      class="modal fade"
-      id="faskesModal"
-      tabindex="-1"
-      aria-labelledby="faskesModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-          <form id="faskesForm">
-            <div class="modal-header">
-              <h5 class="modal-title fw-bold" id="faskesModalLabel">
-                Tambah Titik Faskes
-              </h5>
-              <button
-                type="button"
-                class="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Tutup"
-              ></button>
-            </div>
-            <div class="modal-body">
-              <input type="hidden" id="faskesEditId" />
-              <div class="row g-3">
-                <div class="col-md-8">
-                  <label for="inputNamaFaskes" class="form-label small fw-semibold"
-                    >Nama Faskes <span class="text-danger">*</span></label
-                  >
-                  <input
-                    type="text"
-                    class="form-control form-control-sm"
-                    id="inputNamaFaskes"
-                    placeholder="Contoh: Puskesmas Aur Birugo"
-                    required
-                  />
-                </div>
-                <div class="col-md-4">
-                  <label for="inputTipeFaskes" class="form-label small fw-semibold"
-                    >Tipe Faskes <span class="text-danger">*</span></label
-                  >
-                  <select
-                    class="form-select form-select-sm"
-                    id="inputTipeFaskes"
-                    required
-                  >
-                    <option value="">-- Pilih Tipe --</option>
-                    <option value="RS">Rumah Sakit (RS)</option>
-                    <option value="Puskesmas">Puskesmas</option>
-                    <option value="Klinik">Klinik</option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="inputKecamatan" class="form-label small fw-semibold"
-                    >Kecamatan <span class="text-danger">*</span></label
-                  >
-                  <select
-                    class="form-select form-select-sm"
-                    id="inputKecamatan"
-                    required
-                  >
-                    <option value="">-- Pilih Kecamatan --</option>
-                    <option value="Guguk Panjang">Guguk Panjang</option>
-                    <option value="Mandiangin Koto Selayan">
-                      Mandiangin Koto Selayan
-                    </option>
-                    <option value="Aur Birugo Tigo Baleh">
-                      Aur Birugo Tigo Baleh
-                    </option>
-                  </select>
-                </div>
-                <div class="col-md-6">
-                  <label for="inputKelurahan" class="form-label small fw-semibold"
-                    >Kelurahan <span class="text-danger">*</span></label
-                  >
-                  <input
-                    type="text"
-                    class="form-control form-control-sm"
-                    id="inputKelurahan"
-                    list="kelurahanDatalist"
-                    placeholder="Pilih atau ketik nama kelurahan"
-                    required
-                  />
-                  <datalist id="kelurahanDatalist"></datalist>
-                </div>
-
-                <div class="col-12">
-                  <label for="inputAlamat" class="form-label small fw-semibold"
-                    >Alamat Lengkap <span class="text-danger">*</span></label
-                  >
-                  <textarea
-                    class="form-control form-control-sm"
-                    id="inputAlamat"
-                    rows="2"
-                    placeholder="Contoh: Jl. Sudirman No. 12, Bukittinggi"
-                    required
-                  ></textarea>
-                </div>
-
-                <div class="col-12">
-                  <div
-                    class="p-2 bg-light border rounded d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
-                  >
-                    <span class="small text-secondary">
-                      Koordinat Spasial (WGS 84) — disimpan ke GeoJSON sebagai
-                      <code>[longitude, latitude]</code>
-                    </span>
+                <div class="d-flex">
+                    <div class="toast-body small" id="crudToastBody">
+                        Berhasil!
+                    </div>
                     <button
-                      type="button"
-                      id="btnPickFromModal"
-                      class="btn btn-outline-primary btn-sm"
-                    >
-                      Pilih Titik di Peta
-                    </button>
-                  </div>
-                  <div class="row g-2">
-                    <div class="col-md-6">
-                      <label for="inputLat" class="form-label small fw-semibold"
-                        >Latitude (Lintang) <span class="text-danger">*</span></label
-                      >
-                      <input
-                        type="number"
-                        step="any"
-                        min="-90"
-                        max="90"
-                        class="form-control form-control-sm"
-                        id="inputLat"
-                        placeholder="-0.3055"
-                        required
-                      />
-                    </div>
-                    <div class="col-md-6">
-                      <label for="inputLng" class="form-label small fw-semibold"
-                        >Longitude (Bujur) <span class="text-danger">*</span></label
-                      >
-                      <input
-                        type="number"
-                        step="any"
-                        min="-180"
-                        max="180"
-                        class="form-control form-control-sm"
-                        id="inputLng"
-                        placeholder="100.3692"
-                        required
-                      />
-                    </div>
-                  </div>
+                        type="button"
+                        class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"
+                        aria-label="Tutup"
+                    ></button>
                 </div>
-              </div>
             </div>
-            <div class="modal-footer">
-              <button
-                type="button"
-                class="btn btn-secondary btn-sm"
-                data-bs-dismiss="modal"
-              >
-                Batal
-              </button>
-              <button type="submit" class="btn btn-success btn-sm">
-                Simpan Data Faskes
-              </button>
-            </div>
-          </form>
         </div>
-      </div>
-    </div>
 
-    <!-- MODAL KONFIRMASI HAPUS FASKES -->
-    <div
-      class="modal fade"
-      id="deleteFaskesModal"
-      tabindex="-1"
-      aria-labelledby="deleteFaskesModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title fw-bold text-danger" id="deleteFaskesModalLabel">
-              Konfirmasi Hapus Faskes
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Tutup"
-            ></button>
-          </div>
-          <div class="modal-body small">
-            Apakah Anda yakin ingin menghapus titik fasilitas kesehatan
-            <strong id="deleteFaskesName">-</strong> dari data GeoJSON?
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              data-bs-dismiss="modal"
-            >
-              Batal
-            </button>
-            <button
-              type="button"
-              id="btnConfirmDeleteFaskes"
-              class="btn btn-danger btn-sm"
-            >
-              Ya, Hapus
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+        <!-- Bootstrap 5 JS Bundle (CDN) -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- TOAST NOTIFIKASI -->
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-      <div
-        id="crudToast"
-        class="toast align-items-center text-bg-success border-0"
-        role="alert"
-        aria-live="assertive"
-        aria-atomic="true"
-      >
-        <div class="d-flex">
-          <div class="toast-body small" id="crudToastBody">Berhasil!</div>
-          <button
-            type="button"
-            class="btn-close btn-close-white me-2 m-auto"
-            data-bs-dismiss="toast"
-            aria-label="Tutup"
-          ></button>
-        </div>
-      </div>
-    </div>
+        <!-- Leaflet.js v1.9.4 JS (CDN) -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Bootstrap 5 JS Bundle (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Leaflet.js v1.9.4 JS (CDN) -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- Script Utama WebGIS -->
-    <script src="js/app.js"></script>
-  </body>
+        <!-- Script Utama WebGIS -->
+        <script src="js/app.js"></script>
+    </body>
 </html>
